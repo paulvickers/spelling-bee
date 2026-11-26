@@ -14,7 +14,9 @@ const showRanking = ref(false);
         <li
           v-for="(scoreLevel, index) in store.getScoreLevels"
           :key="`ranking${index}`">
-          {{ $t(`rank.${index}`) }} <span v-if="index === 9"> (???)</span>
+          {{ $t(`rank.${index}`) }}
+          <!-- hide the Clean Sweep score until the player reaches Genius -->
+          <span v-if="index === 9 && store.getProgressIndex < 8">(???)</span>
           <span v-else>({{ scoreLevel }})</span>
         </li>
       </ul>
